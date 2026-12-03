@@ -242,6 +242,8 @@ const VEND = [2, 4, 5, 6, 7, 24, 26, 27, 28, 29, 30, 51, 52, 53, 54, 56, 61, 62,
 const BASE = {"2": 152, "4": 144, "5": 135, "6": 118, "7": 144, "24": 150, "26": 122, "27": 140, "28": 135, "29": 134, "30": 135, "51": 132, "52": 146, "53": 172, "54": 138, "56": 150, "61": 127, "62": 125, "63": 136, "64": 134, "73": 142, "74": 127, "75": 130};
 const FAC_MANUAL = {"1501584": [10, "Del nombre (4x/10 = 10 paquetes por bulto)"], "1501585": [10, "Estimado: igual que HS Max Aloe 100M 4x/10"], "1501586": [1, "Sin dato en el nombre"], "1501590": [1, "Sin dato en el nombre"], "1501900": [1, "Sin dato en el nombre"], "1502607": [12, "Estimado: igual que Elite HS 30M x4/12"], "1503126": [12, "Estimado: revisar"], "1505434": [36, "Estimado: igual que Elite Faciales x90/36"], "1505496": [35, "Estimado: revisar (210 unidades = 6 x 35)"], "1505698": [1, "Sin dato en el nombre"], "1505708": [1, "Sin dato en el nombre"], "1505776": [30, "Estimado: el nombre no indica el bulto"], "1507915": [1, "Sin dato en el nombre"], "1509244": [1, "Sin dato en el nombre"], "1509755": [40, "Estimado: igual que Ladysoft 8x40"], "1509756": [20, "Estimado: igual que Ladysoft 16x20"], "1509757": [15, "Estimado: igual que Ladysoft 24x15"]};
 const OBJ = {"2": 8194016, "4": 9168467, "5": 12568593, "6": 18558115, "7": 8490536, "24": 11032870, "26": 13188697, "27": 11055145, "28": 9661340, "29": 12432227, "30": 10220353, "51": 18901820, "52": 11425175, "53": 13988041, "54": 15063683, "56": 20417795, "61": 13711796, "62": 23156489, "63": 18398706, "64": 21544229, "73": 18294468, "74": 14122744, "75": 17087145};
+// objetivos de Softys por mes (diciembre 2026: planilla de Bruno, 03/12/2026); si el mes no esta aca se usa OBJ
+const OBJ_MES = {'2026-12': {"2":12371580,"4":7211506,"5":9440213,"6":17842924,"7":9053611,"24":7339166,"26":11493832,"27":8949539,"28":8198318,"29":9829829,"30":7395147,"51":15057711,"52":10685946,"53":10093736,"54":12244597,"56":15670254,"61":16920674,"62":22099389,"63":15472421,"64":21118354,"73":18021394,"74":13065818,"75":14173148}};
 const OBJ_CAT = {"2": {"ph": 6022920, "rc": 183611, "se": 49945, "pu": 130902, "pa": 258005, "th": 376889, "tf": 1171744}, "4": {"ph": 5923270, "rc": 584090, "se": 4584, "pu": 136479, "pa": 689968, "th": 13089, "tf": 1816987}, "5": {"ph": 8414599, "rc": 1139330, "se": 77200, "pu": 58213, "pa": 953305, "th": 205173, "tf": 1720773}, "6": {"ph": 10577436, "rc": 1314079, "se": 199562, "pu": 293306, "pa": 1531078, "th": 826855, "tf": 3815799}, "7": {"ph": 5372236, "rc": 316598, "se": 36082, "pu": 104303, "pa": 294803, "th": 88437, "tf": 2278077}, "24": {"ph": 8696070, "rc": 191970, "se": 78490, "pu": 405619, "pa": 523418, "th": 70300, "tf": 1067003}, "26": {"ph": 7535349, "rc": 861325, "se": 45026, "pu": 258517, "pa": 3284851, "th": 105793, "tf": 1097836}, "27": {"ph": 7936470, "rc": 1044469, "se": 0, "pu": 64637, "pa": 561421, "th": 323992, "tf": 1124156}, "28": {"ph": 6145242, "rc": 1076544, "se": 149434, "pu": 318409, "pa": 660680, "th": 106968, "tf": 1204063}, "29": {"ph": 9324631, "rc": 730476, "se": 14795, "pu": 68056, "pa": 354274, "th": 422181, "tf": 1517814}, "30": {"ph": 7325357, "rc": 415721, "se": 52218, "pu": 300582, "pa": 1249072, "th": 55462, "tf": 821941}, "51": {"ph": 12572405, "rc": 750677, "se": 242635, "pu": 647660, "pa": 1357234, "th": 226034, "tf": 3105175}, "52": {"ph": 3756033, "rc": 955660, "se": 116214, "pu": 186209, "pa": 1822813, "th": 327653, "tf": 4260593}, "53": {"ph": 8617295, "rc": 1054718, "se": 43177, "pu": 281544, "pa": 1090959, "th": 83988, "tf": 2816360}, "54": {"ph": 9314096, "rc": 1200212, "se": 169938, "pu": 263582, "pa": 678722, "th": 475049, "tf": 2962084}, "56": {"ph": 10951618, "rc": 772125, "se": 36696, "pu": 281355, "pa": 2359749, "th": 343694, "tf": 5672558}, "61": {"ph": 6837646, "rc": 747033, "se": 55594, "pu": 225114, "pa": 1512105, "th": 545865, "tf": 3788439}, "62": {"ph": 13337228, "rc": 1416127, "se": 248274, "pu": 543963, "pa": 1259986, "th": 1631708, "tf": 4719203}, "63": {"ph": 11771461, "rc": 646140, "se": 58541, "pu": 401734, "pa": 1934983, "th": 555286, "tf": 3030561}, "64": {"ph": 15746980, "rc": 1741734, "se": 79702, "pu": 180031, "pa": 535653, "th": 889081, "tf": 2371048}, "73": {"ph": 15019237, "rc": 343565, "se": 87870, "pu": 280909, "pa": 314130, "th": 630867, "tf": 1617890}, "74": {"ph": 9464349, "rc": 883946, "se": 6252, "pu": 364598, "pa": 347401, "th": 562930, "tf": 2493268}, "75": {"ph": 13168579, "rc": 547456, "se": 68913, "pu": 134271, "pa": 641871, "th": 473234, "tf": 2052821}};
 // Padrón de clientes por vendedor (resultado.xlsx) con historial Softys del 01/09/2026 al 08/10/2026
 // [código, razón social, dirección, localidad, ramo, día de visita, última compra Softys, facturación neta septiembre]
@@ -469,7 +471,7 @@ function catRow(r){
   if(r.cat.ot && Math.abs(r.cat.ot[imp])>0.5) lst.push(['Otros',r.cat.ot]);
   const tot=lst.reduce((a,[,c])=>a+(c?c[imp]:0),0);
   const max=Math.max(...lst.map(([,c])=>c?c[imp]:0),1);
-  const oc=OBJ_CAT[r.cod]||{}, ideal=(+$('dT').value||1)/(+$('dH').value||1);
+  const oc=(OBJ_MES[META.ym]? {} : OBJ_CAT)[r.cod]||{}, ideal=(+$('dT').value||1)/(+$('dH').value||1);
   const keys=CATS.map(c=>c[0]); if(lst.length>CATS.length) keys.push('ot');
   const chipA=(f,o)=> o? `${pbarC(f/o,chipc(f/o))}` : '<span class="muted">—</span>';
   const mgC=c=> c&&c.neto>0.5? pbarM((c.neto-(c.cos||0))/c.neto) : '<span class="muted">—</span>';   // margen por categoria (pedido de Bruno, 25/11/2026)
@@ -483,7 +485,7 @@ function rows(){
   return DATA.v.filter(v=>!sup||v.sup===sup).map(v=>{
     const base = store.base[v.cod]!=null && store.base[v.cod]!=='' ? +store.base[v.cod] : (v.bd!=null ? v.bd : null);
     // el objetivo ya no se edita en pantalla: sale de OBJ (lo mismo que el Reporte diario); se ignoran valores viejos guardados
-    const obj = OBJ[v.cod]!=null ? OBJ[v.cod]*fObj : null;
+    const OM = OBJ_MES[META.ym] || OBJ; const obj = OM[v.cod]!=null ? OM[v.cod]*fObj : null;
     const fact=v[imp], proy=fact/dT*dH;
     return {...v, base, obj, fact, proy, bul: bultosDe(v.cod),
       marg: v.neto>0.5? (v.neto-(v.cos||0))/v.neto : null,   // margen sobre venta neta sin IVA (pedido de Bruno, 25/11/2026)
@@ -566,7 +568,7 @@ function render(){
   // clientes con compra; fondo azul como el titulo y un grafico de barras en cada uno (mouse o toque muestra el dato) ----
   const imp=$('fImp').value, CORTO={ph:'PH',rc:'ROLLOS',se:'SERV',pu:'PAÑUE',pa:'PAÑAL',th:'HÚM',tf:'FEM'};
   const porCat=f=>CATS.map(([k,n])=>({k,n,c:CORTO[k]||k,v:f(k)}));
-  const objCat=k=>rs.reduce((a,r)=>a+((OBJ_CAT[r.cod]||{})[k]||0),0)*fObj;
+  const objCat=k=>rs.reduce((a,r)=>a+(((OBJ_MES[META.ym]? {} : OBJ_CAT)[r.cod]||{})[k]||0),0)*fObj;
   const factCat=k=>rs.reduce((a,r)=>a+(((r.cat||{})[k]||{})[imp]||0),0);
   // margen por categoria (pedido de Bruno, 25/11/2026): venta neta sin IVA menos costo, sobre la venta neta
   const netCat=k=>rs.reduce((a,r)=>a+(((r.cat||{})[k]||{}).neto||0),0), cosCat=k=>rs.reduce((a,r)=>a+(((r.cat||{})[k]||{}).cos||0),0);
