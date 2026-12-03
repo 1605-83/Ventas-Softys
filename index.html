@@ -428,8 +428,8 @@ const save = ()=>{ try{ localStorage.setItem(STORE_KEY, JSON.stringify(store)); 
 const fObj = 1, PER = META.dia? 'el '+fdia(META.dia) : 'en '+META.mes;
 // los dias se pueden cambiar siempre, tambien al ver un dia o un rango (pedido de Bruno, 09/11/2026); se recuerdan por periodo
 const DKEY = META.dia? 'dia_'+META.dia : 'mes'; store.dias = store.dias || {};
-if(META.dia){ const sd=store.dias[DKEY]||{}; $('dT').value=sd.dT||META.dTd; $('dH').value=sd.dH||META.dH; }
-else { const sd=store.dias[DKEY]||{}; $('dT').value = sd.dT || META.dT; $('dH').value = sd.dH || META.dH; }
+if(META.dia){ const sd=store.dias[DKEY]||{}; $('dT').value=META.dTd; $('dH').value=sd.dH||META.dH; }
+else { const sd=store.dias[DKEY]||{}; $('dT').value = META.dT;   /* dias transcurridos siempre automaticos (pedido de Bruno, 03/12/2026) */ $('dH').value = sd.dH || META.dH; }
 [...new Set(DATA.v.map(v=>v.sup))].sort().forEach(s=>{const o=document.createElement('option');o.value=o.textContent=s;$('fSup').appendChild(o)});
 
 const COLS = [
